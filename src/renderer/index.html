@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hapa Chat</title>
+  <link rel="stylesheet" href="/src/renderer/styles.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <h1>Hapa Chat</h1>
+    <section>
+    <h2>Rooms</h2>
+    <div id="rooms"></div>
+    <button id="export-room">Export Selected Room</button>
+    <div id="export-status" class="meta"></div>
+    <input id="import-bundle-path" placeholder="Bundle path to import" />
+    <label class="inline"><input id="import-duplicate" type="checkbox" checked /> Import as new room</label>
+    <input id="import-room-name" placeholder="Optional imported room name" />
+    <button id="import-bundle">Import Bundle</button>
+    <input id="new-room-name" placeholder="New room name" />
+      <input id="new-room-topic" placeholder="Topic" />
+      <button id="create-room">Create Room</button>
+    </section>
+    <section>
+      <h2>Participants</h2>
+      <div id="participants"></div>
+      <input id="new-participant-name" placeholder="New local participant" />
+      <button id="add-participant">Add to Room</button>
+    </section>
+    <section>
+      <h2>Assets</h2>
+      <div id="dropzone">Drop files here or choose below</div>
+      <input id="file" type="file" multiple />
+      <button id="upload">Upload to room</button>
+      <div id="assets"></div>
+    </section>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h2 id="room-name">Room</h2>
+        <p id="room-topic"></p>
+      </div>
+      <div class="header-actions">
+        <select id="visit-agent">
+          <option value="love">Love visits</option>
+          <option value="truth">Truth visits</option>
+          <option value="conviction">Conviction visits</option>
+          <option value="bruce">Bruce visits</option>
+        </select>
+        <button id="visit">Agent Visit</button>
+        <button id="visit-async">Async Visit</button>
+      </div>
+    </header>
+    <section id="messages"></section>
+    <footer>
+      <textarea id="composer" placeholder="Message Love, Truth, Conviction, Bruce, and local participants..."></textarea>
+      <button id="send">Send</button>
+      <button id="send-agents">Send + Invoke Agents</button>
+    </footer>
+  </main>
+  <aside id="logs-panel">
+    <h2>Asset Thread</h2>
+    <div id="asset-thread"></div>
+    <h2>Workers / Jobs</h2>
+    <div id="workers"></div>
+    <h3>Worker Pool</h3>
+    <div id="worker-pool"></div>
+    <h3>SQLite Status</h3>
+    <div id="sqlite-status"></div>
+    <h3>SQLite Query</h3>
+    <select id="sqlite-query-table">
+      <option value="messages">messages</option>
+      <option value="assets">assets</option>
+      <option value="agentJobs">agentJobs</option>
+      <option value="agentLogs">agentLogs</option>
+      <option value="agentVisits">agentVisits</option>
+      <option value="rooms">rooms</option>
+      <option value="participants">participants</option>
+      <option value="assetComments">assetComments</option>
+    </select>
+    <input id="sqlite-query" placeholder="Search rows" />
+    <input id="sqlite-query-room" placeholder="Optional roomId filter" />
+    <input id="sqlite-query-from" placeholder="From ISO date" />
+    <input id="sqlite-query-to" placeholder="To ISO date" />
+    <button id="run-sqlite-query" class="small">Search SQLite</button>
+    <button id="export-sqlite-query-json" class="small">Export JSON</button>
+    <button id="export-sqlite-query-csv" class="small">Export CSV</button>
+    <button id="load-sqlite-schema" class="small">Schema</button>
+    <div id="sqlite-schema"></div>
+    <div id="sqlite-query-results"></div>
+    <div id="jobs"></div>
+    <h2>Bruce/Sub-agent Logs</h2>
+    <div id="logs"></div>
+  </aside>
+  <script src="/src/renderer/app.js"></script>
+</body>
+</html>

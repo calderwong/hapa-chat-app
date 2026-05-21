@@ -1,0 +1,32 @@
+{
+  "name": "hapa-chat-app",
+  "version": "0.1.0",
+  "description": "Electron-based Hapa multi-room chat for local users and Hermes profile agents.",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "bin": {
+    "hapa-chat": "bin/hapa-chat.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "server": "node src/server/server.js",
+    "cli": "node bin/hapa-chat.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^42.1.0"
+  },
+  "build": {
+    "appId": "world.hapa.chat",
+    "productName": "Hapa Chat",
+    "files": [
+      "src/**/*",
+      "bin/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    }
+  }
+}

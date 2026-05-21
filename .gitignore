@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# local runtime data
+.data/
+data/
+assets/
+snapshots/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# build outputs
+dist/
+build/
+out/
+release/
+
+# logs and temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+.cache/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
