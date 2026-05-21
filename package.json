@@ -2,6 +2,7 @@
   "name": "hapa-chat-app",
   "version": "0.1.0",
   "description": "Electron-based Hapa multi-room chat for local users and Hermes profile agents.",
+  "license": "MIT",
   "main": "src/main.js",
   "type": "commonjs",
   "bin": {

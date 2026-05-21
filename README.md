@@ -2,16 +2,34 @@
 
 Electron-based local chat room app for local users and Hermes profile agents.
 
-Capabilities through v1.3:
+## Role in Hapa
+
+`hapa-chat-app` is the local conversation and coordination room for the Hapa node ecosystem. It gives humans and Hermes profile agents such as Love, Truth, Conviction, and Bruce a shared place to exchange messages, upload files, leave asset comments, run agent visits, and preserve room state for later review.
+
+Verified from this repository:
+
+- Node package name: `hapa-chat-app`.
+- Product/display name: `Hapa Chat`.
+- Runtime shape: Electron UI, local HTTP server/API, and CLI all backed by the same server/store modules.
+- Default local surface: `http://127.0.0.1:3737` unless `HAPA_CHAT_PORT` overrides it.
+- Default room seed: `global-agents` with Local User, Love, Truth, Conviction, Bruce.
+- Local persistence: JSON/filesystem by default; optional SQLite primary store via `HAPA_CHAT_STORE=sqlite`.
+- Real Hermes profile invocation shells out to `hermes --profile <profile> chat -q <prompt>`; mock mode is available for tests and demos.
+
+Inferred ecosystem role: this node is a bridge between Communication, Memory, and Relationship daos. It turns fragmented human/agent prompts, files, generated assets, and review comments into a shared local room so connection work has context instead of disappearing between tool calls.
+
+Global wiki note: [[Nodes/Existing/hapa-chat-app]] in `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki`.
+
+## Capabilities through v1.4
+
 - Multi-room chat with JSON/filesystem storage by default.
 - Optional SQLite primary store with normalized query tables, full snapshot payload, and asset blobs.
 - SQLite files include `appMeta` schema metadata and `pragma user_version=13` for migration readiness.
-- Common SQLite primary operations, including room-bundle import, now use incremental row upserts for rooms, participants, room membership, messages, assets, asset comments, agent logs, agent visits, agent jobs/job updates, and worker status snapshots.
+- Common SQLite primary operations use incremental row upserts for rooms, participants, room membership, messages, assets, asset comments, agent logs, agent visits, agent jobs/job updates, and worker status snapshots.
 - Read-only SQLite query/search is available in the UI and at `/api/sqlite/query`, with room/date filters plus JSON/CSV export; `/api/sqlite/schema` lists app-owned SQLite tables.
-- SQLite primary saves are now non-destructive: app-owned tables refresh in place while external/extension tables in the same SQLite file are preserved.
+- SQLite primary saves are non-destructive for external/extension tables in the same SQLite file.
 - SQLite status/migration helpers are available through API and CLI: `/api/sqlite/status`, `/api/sqlite/migrate`, `sqlite-status`, and `sqlite-migrate`.
 - Participants can be local humans or Hermes profiles.
-- Default room: `global-agents` with Local User, Love, Truth, Conviction, and Bruce.
 - Room/member management from UI, API, and CLI.
 - Server-Sent Events live updates for messages, rooms, participants, assets, comments, visits, jobs, and imports.
 - Drag-and-drop upload in the Electron UI.
@@ -24,7 +42,6 @@ Capabilities through v1.3:
 - Async agent visit jobs with persisted lifecycle, worker status, progress bars, and cancel endpoints.
 - Persistent in-process per-agent worker pool for async visits: Love, Truth, Conviction, and Bruce each get a long-lived queue/worker lane.
 - Worker pool status is visible in the UI and available at `/api/worker-pool`.
-- SQLite status is visible in the UI and available at `/api/sqlite/status`.
 - Running real Hermes profile invocations receive AbortSignal cancellation and the spawned child process is terminated on cancel.
 - Room bundles can be exported/imported with messages, participants, assets, comments, logs, visits, and jobs.
 - Room bundles can also be imported as new duplicate rooms with remapped room/message/asset/comment/log/visit/job IDs.
@@ -32,8 +49,9 @@ Capabilities through v1.3:
 - SQLite snapshots can still be exported/imported for queryable backup/migration using the system `sqlite3` CLI.
 - Bruce/sub-agent compression logs are visible in the UI.
 - Agent invocation can run in deterministic mock mode for tests, or spawn Hermes profiles for real local agents.
+- v1.4 UI test coverage verifies that the chat composer stays pinned at the bottom while messages scroll independently.
 
-Run:
+## Install and run
 
 ```bash
 cd /Users/calderwong/Desktop/hapa-chat-app
@@ -56,7 +74,45 @@ Server only:
 npm run server
 ```
 
-SQLite primary store mode:
+CLI entrypoint:
+
+```bash
+node bin/hapa-chat.js help
+```
+
+## Data inputs and outputs
+
+Inputs:
+
+- Human messages entered through the Electron UI, REST API, or CLI.
+- Hermes profile agent replies, either mock or real profile invocations.
+- Uploaded files/assets copied into the local asset store.
+- Generated media registered from local paths through API/CLI.
+- Room bundle JSON files and SQLite snapshots for import.
+
+Outputs:
+
+- Room state, participants, messages, visits, logs, jobs, worker status, assets, asset comments, and import/export records.
+- SSE events on `/api/events` for live UI updates.
+- Room bundle JSON exports.
+- SQLite exports/snapshots and optional SQLite primary store files.
+- Local HTTP asset downloads under `/assets/...`.
+
+Default local data location is controlled by the store implementation and `HAPA_CHAT_DATA_DIR`. Runtime databases and asset directories are intentionally ignored by git.
+
+## Ports, auth, and environment
+
+- Default bind: `127.0.0.1` for the Electron-created server; standalone server listens on `HAPA_CHAT_PORT || 3737`.
+- Default port: `3737`.
+- Auth: no repository-local authentication layer was observed; treat the server as a local trusted-surface tool and do not expose it to untrusted networks without adding an auth/reverse-proxy boundary.
+- `HAPA_CHAT_PORT`: override server port.
+- `HAPA_CHAT_STORE=sqlite`: use SQLite as primary store.
+- `HAPA_CHAT_SQLITE_PATH`: override SQLite primary path.
+- `HAPA_CHAT_DATA_DIR`: override local data directory.
+- `HAPA_CHAT_MOCK_AGENTS=1`: deterministic mock agent replies for tests/demos.
+- `HAPA_CHAT_WORKER_POOL=0`: disable worker pool and fall back to direct async invocation.
+
+## SQLite primary store mode
 
 ```bash
 HAPA_CHAT_STORE=sqlite npm run server
@@ -76,7 +132,7 @@ Override it:
 HAPA_CHAT_STORE=sqlite HAPA_CHAT_SQLITE_PATH=/tmp/hapa-chat-live.sqlite npm run server
 ```
 
-Worker pool:
+## Worker pool
 
 ```bash
 # Enabled by default for async visits in the server.
@@ -94,7 +150,9 @@ curl 'http://127.0.0.1:3737/api/sqlite/schema'
 HAPA_CHAT_WORKER_POOL=0 npm run server
 ```
 
-CLI examples:
+Important worker-pool limitation: the repository currently keeps persistent per-agent queue/worker lanes inside the app process, but the actual Hermes invocation is still a cancellable one-shot `hermes --profile <profile> chat -q <prompt>` child process per task. The pool prevents concurrent same-agent work, tracks queue depth/processed/failed/cancelled counts, and provides a stable place to upgrade to interactive Hermes daemon sessions later.
+
+## CLI examples
 
 ```bash
 node bin/hapa-chat.js rooms
@@ -121,7 +179,7 @@ node bin/hapa-chat.js thread asset-...
 node bin/hapa-chat.js comment asset-... "This is useful because..."
 ```
 
-SQLite snapshot notes:
+## SQLite snapshot notes
 
 ```bash
 # Export a queryable SQLite snapshot from current store state.
@@ -139,9 +197,9 @@ node bin/hapa-chat.js sqlite-migrate /tmp/hapa-chat.sqlite
 HAPA_CHAT_DATA_DIR=/tmp/hapa-restore node bin/hapa-chat.js sqlite-import /tmp/hapa-chat.sqlite
 ```
 
-The SQLite file includes normalized query tables, a full JSON snapshot payload, `appMeta` metadata, a `migrations` table, and `pragma user_version=13`. Asset bytes are stored in `assetBlobs` and restored into the target data dir on import. In v1.3, SQLite can be used as the live primary store via `HAPA_CHAT_STORE=sqlite`; without that env var, runtime storage remains JSON/filesystem. SQLite primary saves no longer remove/recreate the database file, so custom extension tables are preserved. Common write paths now upsert their individual rows without deleting the corresponding table: `addRoom`, `addParticipant`, `addParticipantToRoom`, `removeParticipantFromRoom`, `addMessage`, `addAsset`, `addAssetComment`, `addAgentLog`, `addAgentVisit`, `addAgentJob`, `updateAgentJob`, `setWorkerStatus`, and `importRoomBundle`. SQLite snapshot import and other full-state rewrites still use the safe in-place table refresh path. `/api/sqlite/query` is read-only and limited to allowlisted app-owned tables; it supports `q`, `roomId`, `from`, `to`, `limit`, and `format=csv`. `/api/sqlite/schema` returns app-owned table/column metadata.
+The SQLite file includes normalized query tables, a full JSON snapshot payload, `appMeta` metadata, a `migrations` table, and `pragma user_version=13`. Asset bytes are stored in `assetBlobs` and restored into the target data dir on import. SQLite can be used as the live primary store via `HAPA_CHAT_STORE=sqlite`; without that env var, runtime storage remains JSON/filesystem. SQLite primary saves no longer remove/recreate the database file, so custom extension tables are preserved. Common write paths upsert their individual rows without deleting the corresponding table: `addRoom`, `addParticipant`, `addParticipantToRoom`, `removeParticipantFromRoom`, `addMessage`, `addAsset`, `addAssetComment`, `addAgentLog`, `addAgentVisit`, `addAgentJob`, `updateAgentJob`, `setWorkerStatus`, and `importRoomBundle`. SQLite snapshot import and other full-state rewrites still use the safe in-place table refresh path. `/api/sqlite/query` is read-only and limited to allowlisted app-owned tables; it supports `q`, `roomId`, `from`, `to`, `limit`, and `format=csv`. `/api/sqlite/schema` returns app-owned table/column metadata.
 
-Real Hermes profile invocation:
+## Real Hermes profile invocation
 
 ```bash
 node bin/hapa-chat.js say global-agents "Sharpen this idea." --invoke
@@ -153,10 +211,16 @@ The real mode shells out to:
 hermes --profile <profile> chat -q <prompt>
 ```
 
-Important worker-pool limitation: v0.7 keeps persistent per-agent queue/worker lanes inside the app process, but the actual Hermes invocation is still a cancellable one-shot `hermes --profile <profile> chat -q <prompt>` child process per task. The pool prevents concurrent same-agent work, tracks queue depth/processed/failed/cancelled counts, and provides a stable place to upgrade to interactive Hermes daemon sessions later.
-
 Use mock mode for fast UI/API/CLI validation without spending model calls:
 
 ```bash
 HAPA_CHAT_MOCK_AGENTS=1 npm start
 ```
+
+## Licensing and contribution attribution
+
+Project-level license: MIT under Hapa.ai / Calder Wong. See `LICENSE`.
+
+Third-party dependencies keep their own licenses and notices. This repository currently depends on Electron as a development dependency through npm; review dependency metadata and bundled notices before redistribution.
+
+Bananas attribution option: contributors may opt into Bananas work-contribution tracking for attribution. Bananas tracking is optional, additive, and does not replace the MIT license grant; it is a provenance and gratitude/credit scaffold for recording who helped move the node forward.
