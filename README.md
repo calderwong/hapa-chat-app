@@ -42,6 +42,14 @@ npm test
 npm start
 ```
 
+macOS desktop launcher:
+
+```text
+/Users/calderwong/Desktop/Hapa Chat.command
+```
+
+The launcher defaults to SQLite storage and real Hermes profile agents (`HAPA_CHAT_MOCK_AGENTS=0`). Set `HAPA_CHAT_MOCK_AGENTS=1` only when you want deterministic test/demo responses.
+
 Server only:
 
 ```bash
