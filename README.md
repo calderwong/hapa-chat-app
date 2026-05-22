@@ -224,3 +224,11 @@ Project-level license: MIT under Hapa.ai / Calder Wong. See `LICENSE`.
 Third-party dependencies keep their own licenses and notices. This repository currently depends on Electron as a development dependency through npm; review dependency metadata and bundled notices before redistribution.
 
 Bananas attribution option: contributors may opt into Bananas work-contribution tracking for attribution. Bananas tracking is optional, additive, and does not replace the MIT license grant; it is a provenance and gratitude/credit scaffold for recording who helped move the node forward.
+
+<!-- HAPA-README-SCREENSHOT-2026-05-22 -->
+
+## Screenshot
+
+![hapa-chat-app UI screenshot](docs/assets/screenshots/readme-hapa-chat-app.png)
+
+Hapa Chat renderer room, asset, participant, and SQLite panels.
