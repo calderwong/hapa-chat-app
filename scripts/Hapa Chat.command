@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-APP_DIR="/Users/calderwong/Desktop/hapa-chat-app"
+APP_DIR="${HAPA_NODE_ROOT}"
 LOG_DIR="$HOME/.hapa-chat-app/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/desktop-launcher.log"

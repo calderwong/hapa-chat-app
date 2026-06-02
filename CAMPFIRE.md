@@ -16,7 +16,7 @@ Dao transition:
 
 ## Verified local surfaces
 
-- Repo path: `/Users/calderwong/Desktop/hapa-chat-app`
+- Repo path: `${HAPA_NODE_ROOT}`
 - Node package: `hapa-chat-app`
 - Electron product: `Hapa Chat`
 - Default local URL/port: `http://127.0.0.1:3737`
@@ -62,4 +62,4 @@ Bananas attribution option: contributors may opt into Bananas work-contribution 
 
 ## Wiki link
 
-Global wiki note: [[Nodes/Existing/hapa-chat-app]] at `/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki/Nodes/Existing/hapa-chat-app.md`.
+Global wiki note: [[Nodes/Existing/hapa-chat-app]] at `${HAPA_SYSTEM_ROOT}/canon/wiki/hapa-worldbuilding-wiki/SOURCE/Nodes/Existing/hapa-chat-app.md`.
