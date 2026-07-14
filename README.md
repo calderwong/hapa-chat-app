@@ -2,6 +2,12 @@
 
 Electron-based local chat room app for local users and Hermes profile agents.
 
+**If you started here:** This is a conversation/coordination surface. For the full node ecosystem map, quickstart, architecture overview, glossary, and how chat fits the broader operator/fleet/wiki picture, visit the **Hapa front door**:
+
+- `$HAPA_DESKTOP_ROOT/hapa/README.md`
+- `docs/NEW_AGENT_QUICKSTART.md`
+- `docs/ECOSYSTEM_ARCHITECTURE.md` + `docs/GLOSSARY.md`
+
 ## Role in Hapa
 
 `hapa-chat-app` is the local conversation and coordination room for the Hapa node ecosystem. It gives humans and Hermes profile agents such as Love, Truth, Conviction, and Bruce a shared place to exchange messages, upload files, leave asset comments, run agent visits, and preserve room state for later review.

@@ -1,0 +1,52 @@
+{
+  "node_type": "hapa-chat-app",
+  "display_name": "Hapa Chat",
+  "description": "Loopback Electron chat room for local humans, Hermes profile agents, room assets, jobs, bundles, and optional SQLite-backed review.",
+  "default_port": 3737,
+  "auth_type": "local_trusted_surface",
+  "launch_config": {
+    "command": "npm start",
+    "cwd": "${HAPA_NODE_ROOT}",
+    "api_command": "npm run server"
+  },
+  "capabilities": [
+    "local-chat",
+    "rooms",
+    "assets",
+    "agent-visits",
+    "worker-pool",
+    "room-bundles",
+    "sqlite-query"
+  ],
+  "endpoints": {
+    "health": "/health",
+    "capabilities": "/capabilities",
+    "state": "/api/state",
+    "rooms": "/api/rooms",
+    "events": "/api/events",
+    "workers": "/api/worker-pool",
+    "sqlite_query": "/api/sqlite/query"
+  },
+  "cli": {
+    "command": "hapa-chat",
+    "entry": "bin/hapa-chat.js",
+    "help": "node bin/hapa-chat.js help"
+  },
+  "ui": {
+    "desktop": "npm start",
+    "renderer": "src/renderer"
+  },
+  "parity": {
+    "api": true,
+    "cli": true,
+    "ui": true,
+    "scope": "The same local room/store model is available through the Electron UI, loopback API, and CLI. Do not expose the local trusted-surface server on an untrusted network without an authentication boundary."
+  },
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "api": "docs/API.md",
+    "cli": "docs/CLI.md",
+    "ui": "docs/UI.md"
+  }
+}
