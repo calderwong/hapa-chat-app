@@ -118,7 +118,7 @@ Default local data location is controlled by the store implementation and `HAPA_
 
 ## Ports, auth, and environment
 
-- Default bind: `127.0.0.1` for the Electron-created server; standalone server listens on `HAPA_CHAT_PORT || 3737`.
+- Default bind: `127.0.0.1` for both Electron and the standalone server.
 - Default port: `3737`.
 - Auth: no repository-local authentication layer was observed; treat the server as a local trusted-surface tool and do not expose it to untrusted networks without adding an auth/reverse-proxy boundary.
 - `HAPA_CHAT_PORT`: override server port.

@@ -15,6 +15,11 @@ test('REST API supports state, posting messages with agents, upload, and logs', 
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
+    const health = await getJson(`${base}/health`);
+    assert.equal(health.app, 'hapa-chat-app');
+    assert.ok(health.rooms > 0);
+    const capabilities = await getJson(`${base}/capabilities`);
+    assert.deepEqual(capabilities.surfaces, { api: true, cli: true, ui: true });
     const state = await getJson(`${base}/api/state`);
     assert.ok(state.rooms.some((r) => r.id === 'global-agents'));
     const posted = await postJson(`${base}/api/rooms/global-agents/messages`, { body: 'Test the possibility of an asset room.', invokeAgents: true });

@@ -239,7 +239,7 @@ function createServer({ store = defaultStore(), mockAgents = process.env.HAPA_CH
 
 if (require.main === module) {
   const port = Number(process.env.HAPA_CHAT_PORT || 3737);
-  createServer().listen(port, () => console.log(`Hapa Chat server listening on http://127.0.0.1:${port}`));
+  createServer().listen(port, '127.0.0.1', () => console.log(`Hapa Chat server listening on http://127.0.0.1:${port}`));
 }
 
 module.exports = { createServer };

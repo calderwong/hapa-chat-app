@@ -47,7 +47,7 @@ test('v1.2 /api/sqlite/query exposes read-only table search', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hapa-chat-v12-api-'));
   const store = new SQLiteChatStore({ dataDir: dir });
   const server = createServer({ store, mockAgents: true });
-  server.listen(0);
+  server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   await fetch(`${base}/api/rooms/global-agents/messages`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ participantId: 'local-user', body: 'v12 sqlite query api smoke' }) });
