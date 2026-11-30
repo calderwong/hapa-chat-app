@@ -51,6 +51,15 @@ function createServer({ store = defaultStore(), mockAgents = process.env.HAPA_CH
     try {
       const url = new URL(req.url, 'http://localhost');
       const parts = url.pathname.split('/').filter(Boolean);
+      if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true, app: 'hapa-chat-app', store: store.sqlitePath ? 'sqlite' : 'json', rooms: store.getState().rooms.length, workerPool: Boolean(workerPool) });
+      if (req.method === 'GET' && url.pathname === '/capabilities') return send(res, 200, {
+        ok: true,
+        app: 'hapa-chat-app',
+        surfaces: { api: true, cli: true, ui: true },
+        capabilities: ['local-chat', 'rooms', 'assets', 'agent-visits', 'worker-pool', 'room-bundles', 'sqlite-query'],
+        docs: { api: 'docs/API.md', cli: 'docs/CLI.md', ui: 'docs/UI.md' },
+        bind: 'loopback by default'
+      });
       if (req.method === 'GET' && url.pathname === '/api/events') {
         res.writeHead(200, {
           'Content-Type': 'text/event-stream',
@@ -230,7 +239,7 @@ function createServer({ store = defaultStore(), mockAgents = process.env.HAPA_CH
 
 if (require.main === module) {
   const port = Number(process.env.HAPA_CHAT_PORT || 3737);
-  createServer().listen(port, () => console.log(`Hapa Chat server listening on http://127.0.0.1:${port}`));
+  createServer().listen(port, '127.0.0.1', () => console.log(`Hapa Chat server listening on http://127.0.0.1:${port}`));
 }
 
 module.exports = { createServer };

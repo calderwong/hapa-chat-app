@@ -2,6 +2,18 @@
 
 Electron-based local chat room app for local users and Hermes profile agents.
 
+<!-- HAPA_ECOSYSTEM_CONTEXT_START -->
+## Hapa ecosystem context
+
+Unless this repository explicitly declares a narrower, evidence-backed maturity for a particular capability, treat its Hapa-facing work as **First Pass / Prototype Stage**. Interfaces and workflows may change. There is no general promise of stability, compatibility, uptime, production support, or fitness for a particular use. A label such as **Core** describes current ecosystem importance, not production readiness; a declared release, verified state, MVP, scaffold, or archive status applies only to the named surface and supporting evidence.
+
+Use Hapa as an artist kit. Apps and nodes are work surfaces or specialized paints; Cards and Decks are reusable swatches, recipes, constraints, and remembered techniques; agents are paintbrushes that apply and combine them; Hapa protocols keep the canvas attributable, bounded, and reversible. Start from the closest existing app, Card, agent pattern, or protocol as a **jump-off point**, adapt that pre-existing wisdom to the new problem, verify the result, and preserve source ownership, custody, licenses, attribution, and lineage.
+
+Calder welcomes **for-profit and nonprofit teams and organizations** to suggest a clearly attributed ecosystem presence, service integration, public-interest pilot, connector, Card/Deck, agent route, or future decentralized-commerce experiment. This is an open invitation to explore, not a promise of partnership, acceptance, compatibility, decentralization, funding, commerce capability, or commercial outcome. Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
+<!-- HAPA_ECOSYSTEM_CONTEXT_END -->
+
+See the [API](docs/API.md), [CLI](docs/CLI.md), and [desktop UI](docs/UI.md) guides.
+
 ## Role in Hapa
 
 `hapa-chat-app` is the local conversation and coordination room for the Hapa node ecosystem. It gives humans and Hermes profile agents such as Love, Truth, Conviction, and Bruce a shared place to exchange messages, upload files, leave asset comments, run agent visits, and preserve room state for later review.
@@ -102,7 +114,7 @@ Default local data location is controlled by the store implementation and `HAPA_
 
 ## Ports, auth, and environment
 
-- Default bind: `127.0.0.1` for the Electron-created server; standalone server listens on `HAPA_CHAT_PORT || 3737`.
+- Default bind: `127.0.0.1` for both Electron and the standalone server.
 - Default port: `3737`.
 - Auth: no repository-local authentication layer was observed; treat the server as a local trusted-surface tool and do not expose it to untrusted networks without adding an auth/reverse-proxy boundary.
 - `HAPA_CHAT_PORT`: override server port.
@@ -236,7 +248,7 @@ Hapa Chat renderer room, asset, participant, and SQLite panels.
 
 <!-- HAPA-README-QUALITY-PASS-2026-05-22 -->
 
-## Hapa ecosystem context
+## Hapa ecosystem diagram
 
 <p>
   <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
