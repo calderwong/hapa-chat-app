@@ -1,5 +1,7 @@
 # Hapa Chat App
 
+[Interface coverage and verification](docs/FEATURE_PARITY.md)
+
 Electron-based local chat room app for local users and Hermes profile agents.
 
 <!-- HAPA_ECOSYSTEM_CONTEXT_START -->
