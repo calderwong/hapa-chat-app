@@ -1,4 +1,7 @@
 {
+  "id": "hapa-chat-app",
+  "name": "Hapa Chat",
+  "intention": "Loopback Electron chat room for local humans, Hermes profile agents, room assets, jobs, bundles, and optional SQLite-backed review.",
   "node_type": "hapa-chat-app",
   "display_name": "Hapa Chat",
   "description": "Loopback Electron chat room for local humans, Hermes profile agents, room assets, jobs, bundles, and optional SQLite-backed review.",
